@@ -1,5 +1,6 @@
 const userModel = require("../models/user.model")
 const jwt = require("jsonwebtoken")
+const emailService = require("../services/email.service")
 
 /** 
  * - User Register Controller
@@ -33,6 +34,7 @@ async function userRegisterController(req, res){
         },
         token
     })
+    await emailService.sendRegistrationEmail(user.email, user.name)
 }
 
 /**

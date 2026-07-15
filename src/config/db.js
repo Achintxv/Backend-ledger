@@ -6,7 +6,7 @@ function connectToDB(){
         console.log("Server is connected to db")
     })
     .catch(err=>{
-        console.log("Error connecting to db")
+        console.log(err, "Error connecting to db")
         process.exit(1)
     })
 }
