@@ -30,14 +30,14 @@ const userSchema = new mongoose.Schema(
   },
 );
 
-userSchema.pre("save", async function (next) {
+userSchema.pre("save", async function () {
   if (!this.isModified("password")) {
-    return next();
+    return ;
   }
   const hash = await bcrypt.hash(this.password, 10);
   this.password = hash
 
-  return next();
+  return ;
 });
 
 userSchema.methods.comparePassword = async function(password){
