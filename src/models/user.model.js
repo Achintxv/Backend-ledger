@@ -28,7 +28,7 @@ const userSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
       immutable: true,
-      select:false,
+      select:false, //false because it is sensitive so when needed use ("+systemUser")
     }
   },
   {
