@@ -13,7 +13,7 @@ const transporter = nodemailer.createTransport({
 });
 
 // Verify the connection configuration
-transporter.verify((error, success) => {
+transporter.verify((error) => {
   if (error) {
     console.error('Error connecting to email server:', error);
   } else {
@@ -34,12 +34,12 @@ const sendEmail = async (to, subject, text, html) => {
     });
 
     console.log('Message sent: %s', info.messageId);
-    console.log('Preview URL: %s', nodemailer.getTestMessageUrl(info));
+
   } catch (error) {
     console.error('Error sending email:', error);
+    throw error;
   }
 };
-
 
 async function sendRegistrationEmail(userEmail, name){
     const subject = 'Welcome to Backend Ledger!';
@@ -55,7 +55,7 @@ async function sendTransacationEmail(userEmail, name, amount, toAccount){
     await sendEmail(userEmail, subject, text, html);
 }
 
-async function sendTransacationFailureEmail(userEmail, name, amount, toAccount){
+async function sendTransacationFailureEmail(userEmail, name, amount, toAccount, fromAccount){
     const subject = 'Transaction failed';
     const text = `Hello ${name}, \n\nYour recent transaction of amount ${amount} to ${toAccount} has been failed. Please try again\nThe Backend Ledger Team`;
     const html = `<p>Hello ${name},</p> <p>Your recent transaction of amount ${amount} to ${fromAccount} has been failed. Please try again</p><p>The Backend Ledger Team</p>`;

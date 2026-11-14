@@ -14,6 +14,15 @@ const transactionSchema = new mongoose.Schema(
       required: [true, "Transaction must be associated with a to account"],
       index: true,
     },
+    operation: {
+        type: String,
+        enum: {
+            values: ["TRANSFER", "INITIAL_FUND"],
+            message: "Invalid transaction operation"
+        },
+        default: "TRANSFER",
+        required: true
+    },
     status: {
       type: String,
       enum: {
@@ -25,7 +34,14 @@ const transactionSchema = new mongoose.Schema(
     amount: {
       type: Number,
       required: [true, "Amount is required for creating a transaction"],
-      min: [0, "Transaction amount cannot be negative"],
+      min: [0.01, "Transaction amount must be greater than zero"],
+      validate: {
+          validator: function(value) {
+              return Number.isFinite(value) &&
+                  Math.abs(value * 100 - Math.round(value * 100)) < 0.000001;
+          },
+          message: "Transaction amount can have maximum two decimal places"
+      }
     },
     idempotencyKey: {
       type: String,
@@ -41,6 +57,10 @@ const transactionSchema = new mongoose.Schema(
     timestamps: true,
   },
 );
+
+// Helpful index for finding transactions belonging to an account
+transactionSchema.index({ fromAccount: 1, createdAt: -1 });
+transactionSchema.index({ toAccount: 1, createdAt: -1 });
 
 const transactionModel = mongoose.model("transaction", transactionSchema)
 module.exports = transactionModel

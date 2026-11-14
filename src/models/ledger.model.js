@@ -11,6 +11,14 @@ const ledgerSchema = new mongoose.Schema({
     amount:{
         type:Number,
         required:[true, "Amount is required for creating a ledger entry"],
+        min: [0.01, "Ledger amount must be greater than zero"],
+        validate: {
+            validator: function(value) {
+                return Number.isFinite(value) &&
+                    Math.abs(value * 100 - Math.round(value * 100)) < 0.000001;
+            },
+            message: "Ledger amount can have maximum two decimal places"
+        },
         immutable:true
     },
     transaction:{
@@ -29,6 +37,8 @@ const ledgerSchema = new mongoose.Schema({
         required:[true, "Ledger type is required"],
         immutable:true
     }
+}, {
+    timestamps: true
 })
 
 function preventLedgerModification(){
