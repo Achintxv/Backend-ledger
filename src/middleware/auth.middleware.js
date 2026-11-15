@@ -3,23 +3,7 @@ const jwt = require("jsonwebtoken")
 const tokenBlacklistModel = require("../models/blacklist.model")
 
 function getToken(req) {
-
-    const cookieToken = req.cookies?.token;
-
-    if (cookieToken) {
-        return cookieToken;
-    }
-
-    const authorization = req.headers.authorization;
-
-    if (
-        authorization &&
-        authorization.startsWith("Bearer ")
-    ) {
-        return authorization.slice(7);
-    }
-
-    return null;
+    return req.cookies.token || req.headers.authorization?.split(" ")[1];
 }
 
 async function authenticate(req, res, next, requireSystemUser = false) {

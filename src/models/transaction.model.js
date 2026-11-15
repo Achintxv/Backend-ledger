@@ -51,6 +51,7 @@ const transactionSchema = new mongoose.Schema(
       ],
       index: true,
       unique: true,
+      immutable: true
     },
   },
   {
