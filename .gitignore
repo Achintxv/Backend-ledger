@@ -1,3 +1,5 @@
-/.env
-/node_modules
-Readme.md
+node_modules
+dist
+coverage
+.env
+*.log
